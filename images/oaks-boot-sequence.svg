@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 314" width="720" height="314" role="img" aria-labelledby="title desc">
+  <title id="title">How a plugin starts inside the OAKS sandbox</title>
+  <desc id="desc">Four-step flow showing the host app verifying a plugin before creating an isolated sandbox, passing the code and a private channel during startup, and exchanging genealogy data and UI updates over that private channel.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9.5 5 L 1 8.5 z" fill="#4183C4"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 1.5 L 9.5 5 L 1 8.5 z" fill="#555555"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .lane { stroke: #c9d1d9; stroke-width: 1.5; stroke-dasharray: 4 4; }
+      .header { fill: #eef4fa; stroke: #4183C4; stroke-width: 1.2; rx: 6; }
+      .header-sandbox { fill: #fffaf0; stroke: #d4a72c; stroke-width: 1.3; rx: 6; }
+      .badge { fill: #4183C4; }
+      .badge-text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .title { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #222222; }
+      .label { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #222222; }
+      .small { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10px; fill: #555555; }
+      .box { fill: #f8f9fa; stroke: #9aa4b2; stroke-width: 1; rx: 5; }
+      .msg { stroke: #4183C4; stroke-width: 1.5; fill: none; }
+      .msg-gray { stroke: #555555; stroke-width: 1.3; fill: none; }
+      .divider { stroke: #e1e4e8; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="720" height="314"/>
+
+  <!-- Column headers -->
+  <rect class="header" x="40" y="16" width="166" height="42"/>
+  <text class="title" x="123" y="34" text-anchor="middle">Host App</text>
+  <text class="small" x="123" y="49" text-anchor="middle">e.g. Topola Studio</text>
+
+  <rect class="header-sandbox" x="494" y="16" width="196" height="42"/>
+  <text class="title" x="592" y="34" text-anchor="middle">Sandboxed Plugin</text>
+  <text class="small" x="592" y="49" text-anchor="middle">Isolated iframe · no network</text>
+
+  <!-- Lifelines -->
+  <line class="lane" x1="123" y1="58" x2="123" y2="298"/>
+  <line class="lane" x1="592" y1="58" x2="592" y2="298"/>
+
+  <!-- Step 1 -->
+  <circle class="badge" cx="22" cy="88" r="10"/>
+  <text class="badge-text" x="22" y="92" text-anchor="middle">1</text>
+  <rect class="box" x="42" y="71" width="266" height="36"/>
+  <text class="label" x="54" y="86">Download &amp; verify plugin</text>
+  <text class="small" x="54" y="100">Check file hash before creating the sandbox</text>
+
+  <!-- Step 2 -->
+  <circle class="badge" cx="22" cy="136" r="10"/>
+  <text class="badge-text" x="22" y="140" text-anchor="middle">2</text>
+  <path class="msg-gray" d="M 123 132 L 588 132" marker-end="url(#arr-gray)"/>
+  <text class="label" x="356" y="125" text-anchor="middle">Create empty isolated sandbox</text>
+  <text class="small" x="356" y="146" text-anchor="middle">Network access, storage, and external redirects are blocked</text>
+
+  <!-- Step 3 -->
+  <circle class="badge" cx="22" cy="188" r="10"/>
+  <text class="badge-text" x="22" y="192" text-anchor="middle">3</text>
+  <path class="msg" d="M 123 184 L 496 184" marker-end="url(#arr)"/>
+  <text class="label" x="308" y="177" text-anchor="middle">Send plugin code &amp; private channel</text>
+  <text class="small" x="308" y="198" text-anchor="middle">One-time startup handshake</text>
+
+  <rect class="box" x="502" y="166" width="180" height="38"/>
+  <text class="small" x="592" y="182" text-anchor="middle">Close startup listener</text>
+  <text class="small" x="592" y="196" text-anchor="middle">Run verified plugin in memory</text>
+
+  <!-- Step 4 -->
+  <line class="divider" x1="38" y1="222" x2="686" y2="222"/>
+  <circle class="badge" cx="22" cy="258" r="10"/>
+  <text class="badge-text" x="22" y="262" text-anchor="middle">4</text>
+
+  <path class="msg" d="M 127 244 L 588 244" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text class="label" x="356" y="238" text-anchor="middle">Plugin registers its settings &amp; export options</text>
+
+  <path class="msg" d="M 127 276 L 588 276" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text class="label" x="356" y="270" text-anchor="middle">All ongoing traffic uses the private channel</text>
+  <text class="small" x="356" y="292" text-anchor="middle">People, families, portraits, exports, theme &amp; selection</text>
+</svg>
